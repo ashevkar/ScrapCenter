@@ -1,0 +1,73 @@
+.hero { min-height: 50vh; display: flex; align-items: flex-end; position: relative; padding-top: var(--header-height); }
+.heroBg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: brightness(0.3); }
+.heroOverlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(3,7,18,0.9) 20%, transparent); }
+.heroContent { position: relative; z-index: 2; padding-bottom: 3.5rem; }
+.heroTitle { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; color: var(--color-text-light); letter-spacing: -0.025em; margin-bottom: 1rem; }
+.heroSub { color: rgba(255,255,255,0.65); font-size: 1.05rem; max-width: 560px; line-height: 1.65; }
+
+.sectorGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+.sectorCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  padding: 2rem;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(0,0,0,0.05);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.sectorCard:hover { box-shadow: var(--shadow-lg), var(--shadow-hover); transform: translateY(-4px); }
+
+.sectorIcon { font-size: 2.5rem; }
+.sectorCount { font-size: 2rem; font-weight: 900; color: var(--color-primary-dark); letter-spacing: -0.03em; }
+.sectorLabel { font-size: 0.9rem; color: var(--color-text-secondary); font-weight: 500; }
+
+.industryCards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+
+.industryCard {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.indImgWrap { aspect-ratio: 16/9; overflow: hidden; }
+.indImgWrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.industryCard:hover .indImgWrap img { transform: scale(1.04); }
+
+.indBody { padding: 1.75rem; }
+.indIcon { font-size: 1.75rem; display: block; margin-bottom: 0.5rem; }
+.indBody h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+.indBody p { font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.6; }
+
+.servicesGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+
+.serviceLink {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--color-surface-2);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(0,0,0,0.05);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.serviceLink:hover { border-color: rgba(74,222,128,0.4); background: rgba(74,222,128,0.04); }
+.serviceLink:hover .svcArrow { transform: translateX(4px); color: var(--color-primary-dark); }
+
+.svcIcon { font-size: 1.5rem; flex-shrink: 0; }
+.svcTitle { flex: 1; font-size: 0.9rem; font-weight: 600; color: var(--color-text-primary); }
+.svcArrow { color: var(--color-text-muted); transition: transform 0.2s, color 0.2s; }
+
+@media (max-width: 1024px) {
+  .sectorGrid, .industryCards, .servicesGrid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .sectorGrid, .industryCards, .servicesGrid { grid-template-columns: 1fr; }
+}

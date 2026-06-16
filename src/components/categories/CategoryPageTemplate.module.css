@@ -1,0 +1,135 @@
+.hero {
+  min-height: 55vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  padding-top: var(--header-height);
+  position: relative;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(3,7,18,0.95) 30%, rgba(3,7,18,0.55) 100%);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 4rem;
+}
+
+.icon { font-size: 2.5rem; display: block; margin-bottom: 0.75rem; }
+
+.heroTitle {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  color: var(--color-text-light);
+  letter-spacing: -0.025em;
+  margin-bottom: 1rem;
+}
+
+.heroDesc {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.7);
+  max-width: 520px;
+  line-height: 1.65;
+  margin-bottom: 2rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 4rem;
+  align-items: flex-start;
+}
+
+.longDesc {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--color-text-secondary);
+  margin-bottom: 2rem;
+}
+
+.subHead {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--color-text-primary);
+}
+
+.itemGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.itemChip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--color-surface-2);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.envBox {
+  display: flex;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: rgba(74,222,128,0.07);
+  border-left: 3px solid var(--color-primary);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.envIcon { font-size: 1.75rem; flex-shrink: 0; }
+.envBox strong { display: block; font-weight: 700; margin-bottom: 0.35rem; }
+.envBox p { font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.6; }
+
+/* Sidebar */
+.sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.prepCard, .ctaCard {
+  background: var(--color-surface-2);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+}
+
+.prepCard h3, .ctaCard h3 { font-size: 1rem; font-weight: 700; margin-bottom: 1rem; }
+.ctaCard p { font-size: 0.85rem; color: var(--color-text-secondary); margin-bottom: 1.25rem; }
+
+.prepList { display: flex; flex-direction: column; gap: 0.85rem; }
+
+.prepItem {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  align-items: flex-start;
+}
+
+.tipNum {
+  width: 22px;
+  height: 22px;
+  background: var(--color-primary);
+  color: var(--color-dark);
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .itemGrid { grid-template-columns: 1fr; }
+}

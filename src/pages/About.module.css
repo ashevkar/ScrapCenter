@@ -1,0 +1,188 @@
+.hero {
+  min-height: 60vh;
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+  padding-top: var(--header-height);
+}
+
+.heroBg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.3);
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(3,7,18,0.9) 20%, transparent);
+}
+
+.heroContent { position: relative; z-index: 2; padding-bottom: 4rem; }
+
+.heroTitle {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  font-family: var(--font-heading);
+  color: var(--color-text-light);
+  letter-spacing: 0.08em;
+  margin-bottom: 1rem;
+}
+
+.heroSub {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.65);
+  max-width: 620px;
+  line-height: 1.7;
+}
+
+/* Story */
+.storyGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.storyHeading {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0.75rem 0 1.25rem;
+  color: var(--color-text-primary);
+}
+
+.storyGrid p { color: var(--color-text-secondary); line-height: 1.75; }
+
+.stats {
+  display: flex;
+  gap: 2rem;
+  padding: 1.5rem;
+  background: var(--color-surface-2);
+  border-radius: var(--radius-md);
+  margin-top: 1.5rem;
+}
+
+.stats div { display: flex; flex-direction: column; }
+.stats strong { font-size: 1.5rem; font-weight: 900; color: var(--color-primary-dark); }
+.stats span { font-size: 0.8rem; color: var(--color-text-muted); }
+
+.storyImg {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  aspect-ratio: 4/5;
+}
+
+.storyImg img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Process */
+.processGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.processStep {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.stepNum {
+  display: inline-block;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: rgba(74,222,128,0.15);
+  margin-bottom: 0.25rem;
+}
+
+.stepIcon { font-size: 2rem; margin-bottom: 0.75rem; }
+
+.processStep h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+.processStep p { font-size: 0.85rem; color: var(--color-text-secondary); line-height: 1.6; }
+
+/* Values */
+.valuesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.75rem;
+}
+
+.valueCard {
+  padding: 2rem 1.5rem;
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.valueCard:hover {
+  border-color: rgba(74,222,128,0.4);
+  box-shadow: var(--shadow-hover);
+}
+
+.valueIcon { font-size: 2rem; display: block; margin-bottom: 0.75rem; }
+.valueCard h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+.valueCard p { font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.6; }
+
+/* Recycle */
+.recycleGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.recycleItem {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255,255,255,0.04);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.7);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.recycleCheck { color: var(--color-primary); font-weight: 700; }
+
+/* Industry */
+.industryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.industryCard {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.industryCard img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+
+.industryBody { padding: 1.5rem; }
+
+.indIcon { font-size: 1.75rem; display: block; margin-bottom: 0.5rem; }
+.industryBody h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+.industryBody p { font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.6; }
+
+@media (max-width: 1024px) {
+  .storyGrid { grid-template-columns: 1fr; gap: 2rem; }
+  .processGrid { grid-template-columns: repeat(2, 1fr); }
+  .valuesGrid { grid-template-columns: repeat(2, 1fr); }
+  .recycleGrid { grid-template-columns: repeat(2, 1fr); }
+  .industryGrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .processGrid, .valuesGrid, .recycleGrid, .industryGrid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,65 @@
+.section {
+  padding: 6rem 0;
+  background: var(--color-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 20% 50%, rgba(255,255,255,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 50%, rgba(22,163,74,0.4) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.heading {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 900;
+  font-family: var(--font-heading);
+  color: var(--color-dark);
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  max-width: 540px;
+  margin-bottom: 0.75rem;
+}
+
+.sub {
+  color: rgba(3,7,18,0.65);
+  font-size: 1rem;
+  line-height: 1.65;
+  max-width: 480px;
+}
+
+.actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+
+.primaryBtn {
+  font-size: 1rem;
+  padding: 1rem 2rem;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  will-change: transform;
+}
+
+.phoneBtn {
+  background: rgba(3,7,18,0.1);
+  color: var(--color-dark);
+  font-weight: 600;
+  border: 2px solid rgba(3,7,18,0.2);
+  transition: background 0.2s;
+}
+
+.phoneBtn:hover { background: rgba(3,7,18,0.15); }
+
+@media (max-width: 768px) {
+  .inner { flex-direction: column; align-items: flex-start; }
+}
